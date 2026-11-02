@@ -20,7 +20,7 @@ public class BroadcastCommand implements CommandExecutor {
             }
 
             if (args.length == 0) {
-                player.sendMessage("Gebruik /broadcast <message>");
+                Messages.errorMessage(player, "Gebruik /broadcast <message>");
             } else {
                 String message = String.join(" ", args);
                 Bukkit.broadcast(Component.text("§1" + message));

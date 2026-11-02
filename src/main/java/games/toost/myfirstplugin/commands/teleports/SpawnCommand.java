@@ -24,8 +24,7 @@ public class SpawnCommand implements CommandExecutor {
             int y = Bukkit.getWorlds().getFirst().getHighestBlockYAt(0, 0) + 1;
             Location teleportLocation = new Location(Bukkit.getWorlds().getFirst(), 0, y, 0);
             player.teleport(teleportLocation);
-            player.sendMessage("Je bent geteleporteerd naar spawn");
-
+            Messages.confirmMessage(player, "Je bent geteleporteerd naar spawn.");
             return true;
         }
 

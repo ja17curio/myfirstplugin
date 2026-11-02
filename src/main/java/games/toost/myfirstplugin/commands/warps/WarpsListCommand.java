@@ -44,7 +44,7 @@ public class WarpsListCommand implements CommandExecutor {
             ConfigurationSection warps = config.getConfigurationSection("warp");
 
             if (warps == null) {
-                player.sendMessage("§cEr zijn nog geen warps");
+                Messages.errorMessage(player, "Er zijn nog geen warps");
                 return true;
             }
 
@@ -64,6 +64,7 @@ public class WarpsListCommand implements CommandExecutor {
                     message = message.append(Component.text(", "));
                 }
             }
+
             player.sendMessage(message);
             return true;
         }

@@ -1,6 +1,7 @@
 package games.toost.myfirstplugin.commands.warps;
 
 
+import com.mojang.brigadier.Message;
 import games.toost.myfirstplugin.Messages;
 import games.toost.myfirstplugin.Myfirstplugin;
 import games.toost.myfirstplugin.helpers.ConfigHelper;
@@ -40,14 +41,14 @@ public class DelwarpCommand implements TabExecutor {
                 String warpPath = "warp." + warpName;
 
                 if (!config.contains(warpPath)) {
-                    player.sendMessage("§cWarp bestaat niet");
+                    Messages.errorMessage(player, "Warp bestaat niet");
                 } else {
                     ConfigHelper.saveConfig(config, plugin, "warps.yml", null, warpPath);
-                    player.sendMessage("Warp " + warpName + " verwijderd");
+                    Messages.confirmMessage(player, "Warp " + warpName + " verwijderd");
                 }
 
             } else {
-                player.sendMessage("Kies een warp om te verwijderen");
+                Messages.errorMessage(player, "Kies een warp om te verwijderen");
             }
             return true;
         } else {

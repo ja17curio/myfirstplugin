@@ -40,21 +40,21 @@ public class WarpCommand implements TabExecutor {
                 String warpPath = "warp." + warpName;
 
                 if (!config.contains(warpPath)) {
-                    player.sendMessage("§cGekozen warp bestaat niet");
+                    Messages.errorMessage(player, "Gekozen warp bestaat niet");
                     return true;
                 }
 
                 Location teleportLocation = config.getLocation(warpPath);
 
                 if (teleportLocation == null) {
-                    player.sendMessage("§cGekozen warp is incorrect");
+                    Messages.errorMessage(player, "Gekozen warp is incorrect");
                     return true;
                 }
 
                 player.teleport(teleportLocation);
-                player.sendMessage("Je bent geteleporteerd naar: " + warpName);
+                Messages.confirmMessage(player, "Je bent geteleporteerd naar: " + warpName);
             } else {
-                player.sendMessage("§cWarp commando incorrect");
+                Messages.errorMessage(player, "Warp commando incorrect");
             }
 
             return true;

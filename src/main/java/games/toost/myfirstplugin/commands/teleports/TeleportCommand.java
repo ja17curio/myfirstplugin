@@ -1,5 +1,6 @@
 package games.toost.myfirstplugin.commands.teleports;
 
+import com.mojang.brigadier.Message;
 import games.toost.myfirstplugin.Messages;
 import games.toost.myfirstplugin.helpers.PermissionHelper;
 import org.bukkit.Location;
@@ -34,18 +35,17 @@ public class TeleportCommand implements CommandExecutor, TabCompleter {
                     y = Double.parseDouble(args[1]);
                     z = Double.parseDouble(args[2]);
                 } catch (NumberFormatException e) {
-                    player.sendMessage("De coördinaten moeten getallen zijn!");
+                    Messages.errorMessage(player,"De coördinaten moeten getallen zijn!");
                     return true;
                 }
 
                 World playerWorld = player.getLocation().getWorld();
                 Location teleportLocation = new Location(playerWorld, x, y, z);
                 player.teleport(teleportLocation);
-                player.sendMessage("Je bent geteleporteerd naar: " + x + " " + y + " " + z + " in de dimensie: " + playerWorld.getKey().getKey());
-
+                Messages.confirmMessage(player, "Je bent geteleporteerd naar:" + x + " " + y + " " + z + " in de dimensie: " + playerWorld.getKey().getKey());
                 return true;
             } else {
-                player.sendMessage("Gebruik: /teleport <x> <y> <z>");
+                Messages.errorMessage(player, "Gebruik: /teleport <x> <y> <z>");
                 return true;
             }
 

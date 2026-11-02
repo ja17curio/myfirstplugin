@@ -37,13 +37,13 @@ public class SetwarpCommand implements CommandExecutor {
                 if (!config.contains(warpPath)) {
                     Location loc = player.getLocation();
                     ConfigHelper.saveConfig(config, plugin, "warps.yml", loc, warpPath);
-                    player.sendMessage("warp: " + warpName + " aangemaakt.");
+                    Messages.confirmMessage(player, "warp: " + warpName + " aangemaakt.");
                 } else {
-                    player.sendMessage("§cWarp bestaat al");
+                    Messages.errorMessage(player, "Warp bestaat al");
                 }
 
             } else {
-                player.sendMessage("Je moet alleen de naam mee geven voor het opslaan van een warp.");
+                Messages.errorMessage(player, "Je moet alleen de naam mee geven voor het opslaan van een warp.");
             }
 
             return true;

@@ -18,7 +18,7 @@ public class HealCommand implements CommandExecutor {
             }
 
             player.setHealth(20);
-            player.sendMessage("Je bent gehealed!");
+            Messages.confirmMessage(player, "Je bent gehealed");
 
             return true;
         }
